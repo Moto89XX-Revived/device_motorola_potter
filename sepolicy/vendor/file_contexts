@@ -4,3 +4,8 @@
 /data/vendor/fpc/socket                                       u:object_r:fingerprint_socket:s0
 /data/\.fps(/.*)?                                             u:object_r:system_fps_data_file:s0
 /data/vendor/\.fps(/.*)?                                      u:object_r:fingerprint_data_file:s0
+/data/vendor/sensorhub(/.*)?                             u:object_r:sensorhub_data_file:s0
+/data/vendor/sensorhub_logs(/.*)?                        u:object_r:sensorhub_data_file:s0
+/dev/stml0xx                                             u:object_r:sensors_device:s0
+/dev/stml0xx_as                                          u:object_r:sensors_device:s0
+/dev/stml0xx_ms                                          u:object_r:sensors_device:s0
