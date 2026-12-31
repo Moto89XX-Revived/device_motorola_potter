@@ -15,7 +15,7 @@ cc_library_shared {
         "-Wno-implicit-function-declaration",
     ],
     include_dirs: [
-        "device/motorola/sanders/camera/QCamera2/stack/common",
+        "device/motorola/potter/camera/QCamera2/stack/common",
         "system/media/camera/include",
     ],
     local_include_dirs: ["inc"],

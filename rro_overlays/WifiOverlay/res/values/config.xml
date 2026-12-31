@@ -23,7 +23,7 @@
          is no longer indicative, and a separate config now exists for each band -->
     <bool translatable="false" name="config_wifi5ghzSupport">true</bool>
 
-    <!-- Sanders has a single-stream 802.11n radio. Keep framework throughput
+    <!-- Potter has a single-stream 802.11n radio. Keep framework throughput
          prediction and network scoring from assuming a second spatial stream. -->
     <bool translatable="false" name="config_wifiFrameworkMaxNumSpatialStreamDeviceOverrideEnable">true</bool>
     <integer translatable="false" name="config_wifiFrameworkMaxNumSpatialStreamDeviceOverrideValue">1</integer>

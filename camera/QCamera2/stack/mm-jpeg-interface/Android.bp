@@ -15,11 +15,11 @@ cc_library_shared {
     include_dirs: [
         "system/memory/libion/kernel-headers",
         "system/memory/libion/include",
-        "device/motorola/sanders/camera/QCamera2/stack/common",
-        "device/motorola/sanders/camera/QCamera2/stack/mm-camera-interface/inc",
-        "device/motorola/sanders/camera",
-        "device/motorola/sanders/camera/mm-image-codec/qexif",
-        "device/motorola/sanders/camera/mm-image-codec/qomx_core",
+        "device/motorola/potter/camera/QCamera2/stack/common",
+        "device/motorola/potter/camera/QCamera2/stack/mm-camera-interface/inc",
+        "device/motorola/potter/camera",
+        "device/motorola/potter/camera/mm-image-codec/qexif",
+        "device/motorola/potter/camera/mm-image-codec/qomx_core",
     ],
     local_include_dirs: ["inc"],
     header_libs: [

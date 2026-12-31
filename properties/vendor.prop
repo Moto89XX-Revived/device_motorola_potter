@@ -1,5 +1,4 @@
 # Audio
-# Sanders uses a CS35L35 amplifier, without Qualcomm WSA/VBAT protection.
 vendor.audio.feature.spkr_prot.enable=false
 vendor.audio.feature.vbat.enable=false
 vendor.audio.feature.wsa.enable=false

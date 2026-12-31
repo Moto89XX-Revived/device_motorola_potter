@@ -1,13 +1,13 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 
-DEVICE_PATH := device/motorola/sanders
+DEVICE_PATH := device/motorola/potter
 
 # Inherit from msm8953-common
 include device/motorola/msm8953-common/BoardConfigCommon.mk
 
 # Assertions
-TARGET_OTA_ASSERT_DEVICE := sanders
+TARGET_OTA_ASSERT_DEVICE := potter
 
 # Display
 TARGET_SCREEN_DENSITY := 420
@@ -16,8 +16,8 @@ TARGET_SCREEN_DENSITY := 420
 BOARD_KERNEL_CMDLINE += androidboot.super_partition=system
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_SEPARATED_DT := true
-TARGET_KERNEL_CONFIG := vendor/sanders_defconfig
-TARGET_KERNEL_RECOVERY_CONFIG := vendor/sanders_recovery_defconfig
+TARGET_KERNEL_CONFIG := vendor/potter_defconfig
+TARGET_KERNEL_RECOVERY_CONFIG := vendor/potter_recovery_defconfig
 
 # HIDL
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/configs/vintf/manifest.xml
@@ -75,9 +75,5 @@ TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/rootdir/etc/fstab.qcom
 
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 
-# Release tools
-TARGET_RELEASETOOLS_EXTENSIONS := $(DEVICE_PATH)
-
-include vendor/motorola/sanders/BoardConfigVendor.mk
+include vendor/motorola/potter/BoardConfigVendor.mk

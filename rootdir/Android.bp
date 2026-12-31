@@ -13,8 +13,8 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
-    name: "init.sanders.rc",
-    src: "etc/init.sanders.rc",
+    name: "init.potter.rc",
+    src: "etc/init.potter.rc",
     sub_dir: "init/hw",
     vendor: true,
 }

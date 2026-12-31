@@ -19,8 +19,8 @@ cc_library_shared {
         "-DVENUS_PRESENT",
     ],
     include_dirs: [
-        "device/motorola/sanders/camera/mm-image-codec/qexif",
-        "device/motorola/sanders/camera/mm-image-codec/qomx_core",
+        "device/motorola/potter/camera/mm-image-codec/qexif",
+        "device/motorola/potter/camera/mm-image-codec/qomx_core",
         "hardware/qcom-caf/msm8953/media/libstagefrighthw",
         "hardware/qcom-caf/msm8953/media/mm-core/inc",
         "system/memory/libion/kernel-headers",

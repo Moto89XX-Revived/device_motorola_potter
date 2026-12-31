@@ -1,8 +1,8 @@
 # Bluetooth
-bluetooth.device.default_name=Moto G(5S) Plus
+bluetooth.device.default_name=Moto G(5) Plus
 
 # Display
 ro.sf.lcd_density=420
 
 # Sensors
-ro.hardware.sensors=sanders
+ro.hardware.sensors=potter

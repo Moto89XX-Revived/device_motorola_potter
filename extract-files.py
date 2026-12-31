@@ -27,7 +27,7 @@ from extract_utils.main import (
 )
 
 
-sanders_lib_fixups: lib_fixups_user_type = {
+potter_lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     'libgralloc1shim': lib_fixup_remove,
 }
@@ -66,7 +66,7 @@ def rename_ppeiscore_symbols(
 
 namespace_imports = [
     'device/motorola/msm8953-common',
-    'device/motorola/sanders',
+    'device/motorola/potter',
     'vendor/motorola/msm8953-common',
     'hardware/motorola',
     'hardware/qcom-caf/msm8953',
@@ -141,10 +141,10 @@ blob_fixups: blob_fixups_user_type = {
 }
 
 module = ExtractUtilsModule(
-    'sanders',
+    'potter',
     'motorola',
     blob_fixups=blob_fixups,
-    lib_fixups=sanders_lib_fixups,
+    lib_fixups=potter_lib_fixups,
     namespace_imports=namespace_imports,
 )
 
