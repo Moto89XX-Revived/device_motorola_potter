@@ -15,6 +15,8 @@ TARGET_SCREEN_DENSITY := 420
 # Kernel
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_SEPARATED_DT := true
+TARGET_CUSTOM_DTBTOOL := dtbTool_potter
+BOARD_DTBTOOL_ARGS := --force-v3 --motorola 1
 TARGET_KERNEL_CONFIG := vendor/potter_defconfig
 TARGET_KERNEL_RECOVERY_CONFIG := vendor/potter_recovery_defconfig
 
