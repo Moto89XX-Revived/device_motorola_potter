@@ -91,6 +91,9 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libmmcamera2_sensor_modules.so': blob_fixup()
         .binary_regex_replace(b'/system/etc/camera/', b'/vendor/etc/camera/'),
 
+    'vendor/lib/lib_mottof.so': blob_fixup()
+        .remove_needed('libgui.so'),
+
     'vendor/lib/libgralloc1.so': blob_fixup()
         .replace_needed('libgrallocutils.so', 'libgralloc1shim.so'),
 
@@ -130,6 +133,8 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'(_ZNK?7android13)GraphicBuffer', rb'\1SandersBuffer'),
 
     (
+        'vendor/lib/libSonyDualPDLibrary.so',
+        'vendor/lib/libSonyDualPDParam.so',
         'vendor/lib/libchromaflash.so',
         'vendor/lib/libmmcamera_hdr_gb_lib.so',
         'vendor/lib/liboptizoom.so',
