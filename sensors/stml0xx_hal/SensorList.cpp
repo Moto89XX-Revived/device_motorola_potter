@@ -585,7 +585,7 @@ const struct sensor_t rotationSensorType = {
 #endif
 
 #ifdef _ENABLE_CAPSENSE
-const struct sensor_t capSensorType ={ 
+const struct sensor_t capSensorType ={
 	.name = "Moto CapSense",
 	.vendor = VENDOR_MOT,
 	.version = 1,

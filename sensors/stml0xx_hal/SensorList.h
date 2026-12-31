@@ -51,4 +51,3 @@ extern const struct sensor_t rotationSensorType;
 extern const struct sensor_t capSensorType;
 #endif // _ENABLE_CAPSENSE
 #endif // SENSORLIST_H
-

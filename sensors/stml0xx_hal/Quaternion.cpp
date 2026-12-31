@@ -120,7 +120,7 @@ int Quaternion::renormalize(QuatData& q)
  * \brief q = q1*q2
  *
  * Same as \c mul() without normalization.
- * 
+ *
  * \see mul()
  */
 void Quaternion::mul_noRenormalize(QuatData& q, const QuatData& q1, const QuatData& q2)

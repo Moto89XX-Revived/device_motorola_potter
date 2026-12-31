@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+MOTOROLA_SENSORS_HAL_CONFIG := $(LOCAL_PATH)/configs/sensors/hals.conf
+
 # Inherit from msm8953-common
 $(call inherit-product, device/motorola/msm8953-common/common.mk)
 
@@ -82,9 +84,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/WCNSS_cfg.dat:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_cfg.dat
 
-# Sensors
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/sensors/sensor_def_qcomdev.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/sensor_def_qcomdev.conf
+PRODUCT_PACKAGES += sensors.potter
 
 # Shims
 PRODUCT_PACKAGES += \
