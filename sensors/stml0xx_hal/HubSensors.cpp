@@ -55,7 +55,9 @@ HubSensors::HubSensors()
     mWakeEnabled(0),
     mPendingMask(0),
     mEnabledHandles(0),
-    mPendingBug2go(0)
+    mPendingBug2go(0),
+    mLeftoverPos(0),
+    mLeftoverCount(0)
 {
     // read the actual value of all sensors if they're enabled already
     struct input_absinfo absinfo;
@@ -589,7 +591,35 @@ void HubSensors::logAlsEvent(int32_t lux, int64_t ts_ns) {
     }
 }
 
+bool HubSensors::hasPendingEvents() const
+{
+    return mLeftoverCount > 0;
+}
+
 int HubSensors::readEvents(sensors_event_t* d, int dLen)
+{
+    if (dLen < 1) {
+        ALOGE("HubSensors::readEvents - bad length %d", dLen);
+        return 0;
+    }
+
+    if (mLeftoverCount == 0) {
+        if (dLen >= MAX_EVENTS_PER_READ)
+            return readDevice(d, dLen);
+
+        mLeftoverPos = 0;
+        mLeftoverCount = readDevice(mLeftover, MAX_EVENTS_PER_READ);
+    }
+
+    int n = dLen < mLeftoverCount ? dLen : mLeftoverCount;
+    memcpy(d, mLeftover + mLeftoverPos, n * sizeof(*d));
+    mLeftoverPos += n;
+    mLeftoverCount -= n;
+
+    return n;
+}
+
+int HubSensors::readDevice(sensors_event_t* d, int dLen)
 {
     struct stml0xx_android_sensor_data buff;
     int ret;
@@ -605,12 +635,7 @@ int HubSensors::readEvents(sensors_event_t* d, int dLen)
     // The following sensors populate multiple events per read:
     // DT_GYRO - upto 4 events
     // DT_GLANCE - upto 2 events
-    sensors_event_t const* const dataEnd = d + dLen - 3;
-
-    if (dLen < 1) {
-        ALOGE("HubSensors::readEvents - bad length %d", dLen);
-        return 0;
-    }
+    sensors_event_t const* const dataEnd = d + dLen - (MAX_EVENTS_PER_READ - 1);
 
     while (data < dataEnd && ((ret = read(data_fd, &buff, sizeof(struct stml0xx_android_sensor_data))) != 0)) {
         /* Sensorhub reset occurred, upload a bug2go if its been at least 10mins since previous bug2go*/

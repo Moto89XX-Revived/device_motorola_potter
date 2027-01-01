@@ -110,6 +110,7 @@ public:
     virtual int setEnable(int32_t handle, int enabled) override;
     virtual int setDelay(int32_t handle, int64_t ns) override;
     virtual int readEvents(sensors_event_t* data, int count) override;
+    virtual bool hasPendingEvents() const override;
     virtual int flush(int32_t handle) override;
 
     static HubSensors* getInstance();
@@ -209,6 +210,14 @@ private:
      */
     int updateAccelRate();
     bool isAccelNeeded();
+
+    static const int MAX_EVENTS_PER_READ = 4;
+
+    int readDevice(sensors_event_t* data, int count);
+
+    sensors_event_t mLeftover[MAX_EVENTS_PER_READ];
+    int mLeftoverPos;
+    int mLeftoverCount;
 };
 
 /*****************************************************************************/

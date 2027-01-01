@@ -255,8 +255,14 @@ int SensorsPollContext::pollEvents(sensors_event_t* data, int count)
         return -EINVAL;
     }
 
+    bool pending = false;
+    for (int i = 0; i < numSensorDrivers; i++) {
+        if (mSensors[i] && mSensors[i]->hasPendingEvents())
+            pending = true;
+    }
+
     while (true) {
-        ret = poll(mPollFds, numSensorDrivers, nbEvents ? 0 : -1);
+        ret = poll(mPollFds, numSensorDrivers, nbEvents || pending ? 0 : -1);
         err = errno;
         // Success
         if (ret >= 0)
