@@ -119,7 +119,14 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib/libmmcamera2_stats_modules.so': blob_fixup()
         .replace_needed('libgui.so', 'libgui_shim_vendor.so')
         .remove_needed('libandroid.so')
-        .binary_regex_replace(b'\x60\xf9\x5f\x07', b'\x60\xf9\x4f\x07'),
+        .binary_regex_replace(b'\x60\xf9\x5f\x07', b'\x60\xf9\x4f\x07')
+        # AF locks the exposure while it is focusing (status 3), then waits for
+        # the exposure to settle before it searches, so neither side moves and
+        # the rear camera stays dark. Do not request the lock.
+        .binary_regex_replace(
+            rb'\x03\x28\x6e\x90\x01\xd1\x01\x20\x6d\x90',
+            b'\x03\x28\x6e\x90\x01\xd1\x00\x20\x6d\x90',
+        ),
 
     'vendor/lib/libmmcamera_vstab_module.so': blob_fixup()
         .replace_needed('libgui.so', 'libgui_shim_vendor.so')
