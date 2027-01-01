@@ -55,8 +55,8 @@
 	<ctl name="LINE_OUT" value="ZERO" />
 	<ctl name="EAR PA Gain" value="POS_6_DB" />
 	<ctl name="EAR PA Gain" value="POS_1P5_DB" />
-	<ctl name="EAR PA Boost" value="DISABLE" />
-	<ctl name="Speaker Boost" value="DISABLE" />
+	<ctl name="EAR PA Boost" value="ENABLE" />
+	<ctl name="Speaker Boost" value="ENABLE" />
 	<ctl name="MI2S_RX Channels" value="One" />
 	<ctl name="MI2S_TX Channels" value="One" />
 	<ctl name="PRI_MI2S_RX_DL_HL Switch" value="0" />
@@ -225,7 +225,6 @@
 	<ctl name="IIR1 Enable Band5" value="0" />
 	<!-- IIR -->
 
-	<ctl name="AMP Audio Gain" value="4" />
 	<ctl name="OSPL Ext RxConfig" value="NONE" />
 	<ctl name="OSPL Ext TxConfig" value="NONE" />
 	<ctl name="OSPL Int RxConfig" value="NONE" />
@@ -246,7 +245,7 @@
 	</path>
 
 	<path name="deep-buffer-playback speaker">
-		<ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia1" value="1" />
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia1" value="1" />
 	</path>
 
 	<path name="deep-buffer-playback speaker-and-headphones">
@@ -282,7 +281,7 @@
 	</path>
 
 	<path name="low-latency-playback speaker">
-		<ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia5" value="1" />
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia5" value="1" />
 	</path>
 
 	<path name="low-latency-playback speaker-and-headphones">
@@ -318,7 +317,7 @@
 	</path>
 
 	<path name="audio-ull-playback speaker">
-		<ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia3" value="1" />
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia3" value="1" />
 	</path>
 
 	<path name="audio-ull-playback speaker-and-headphones">
@@ -355,7 +354,7 @@
 
 	<path name="audio-tts-playback speaker">
 		<!-- audio-tts-playback usecase is only valid on speaker backend -->
-		<ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia2" value="1" />
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia2" value="1" />
 	</path>
 
 	<path name="compress-offload-playback">
@@ -363,7 +362,7 @@
 	</path>
 
 	<path name="compress-offload-playback speaker">
-		<ctl name="QUIN_MI2S_RX Audio Mixer MultiMedia4" value="1" />
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia4" value="1" />
 	</path>
 
 	<path name="compress-offload-playback speaker-and-headphones">
@@ -451,7 +450,7 @@
 	</path>
 
 	<path name="voice-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
 		<ctl name="VoiceMMode1_Tx Mixer TERT_MI2S_TX_MMode1" value="1" />
 	</path>
 
@@ -480,7 +479,7 @@
 	</path>
 
 	<path name="voice2-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoiceMMode2" value="1" />
 		<ctl name="VoiceMMode2_Tx Mixer TERT_MI2S_TX_MMode2" value="1" />
 	</path>
 
@@ -514,7 +513,7 @@
 	</path>
 
 	<path name="vowlan-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoWLAN" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoWLAN" value="1" />
 		<ctl name="VoWLAN_Tx Mixer TERT_MI2S_TX_VoWLAN" value="1" />
 	</path>
 
@@ -544,7 +543,7 @@
 	</path>
 
 	<path name="voicemmode1-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
 		<ctl name="VoiceMMode1_Tx Mixer TERT_MI2S_TX_MMode1" value="1" />
 	</path>
 
@@ -585,7 +584,7 @@
 	</path>
 
 	<path name="voicemmode2-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoiceMMode2" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoiceMMode2" value="1" />
 		<ctl name="VoiceMMode2_Tx Mixer TERT_MI2S_TX_MMode2" value="1" />
 	</path>
 
@@ -756,7 +755,7 @@
 	</path>
 
 	<path name="volte-call speaker">
-		<ctl name="QUIN_MI2S_RX_Voice Mixer VoLTE" value="1" />
+		<ctl name="PRI_MI2S_RX_Voice Mixer VoLTE" value="1" />
 		<ctl name="VoLTE_Tx Mixer TERT_MI2S_TX_VoLTE" value="1" />
 	</path>
 
@@ -828,7 +827,8 @@
 	</path>
 
 	<path name="speaker">
-		<ctl name="AMP Audio Gain" value="17" />
+		<ctl name="RX3 MIX1 INP1" value="RX1" />
+		<ctl name="SPK" value="Switch" />
 	</path>
 
 	<path name="speaker-mic">
@@ -1024,7 +1024,7 @@
 	</path>
 
 	<path name="echo-reference speaker">
-		<ctl name="AUDIO_REF_EC_UL1 MUX" value="QUIN_MI2S_RX" />
+		<ctl name="AUDIO_REF_EC_UL1 MUX" value="I2S_RX" />
 	</path>
 
 	<!-- TTY devices -->
@@ -1088,6 +1088,127 @@
 
 	<path name="speaker-and-line">
 		<path name="speaker-and-headphones" />
+	</path>
+
+	<path name="compress-offload-playback2">
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia7" value="1" />
+	</path>
+
+	<path name="compress-offload-playback2 speaker">
+		<ctl name="PRI_MI2S_RX Audio Mixer MultiMedia7" value="1" />
+	</path>
+
+	<path name="compress-offload-playback2 speaker-and-headphones">
+		<path name="compress-offload-playback2" />
+		<path name="compress-offload-playback2 speaker" />
+	</path>
+
+	<path name="compress-offload-playback2 bt-sco">
+		<ctl name="INTERNAL_BT_SCO_RX Audio Mixer MultiMedia7" value="1" />
+	</path>
+
+	<path name="compress-offload-playback2 bt-sco-wb">
+		<ctl name="Internal BTSCO SampleRate" value="BTSCO_RATE_16KHZ" />
+		<path name="compress-offload-playback2 bt-sco" />
+	</path>
+
+	<path name="compress-offload-playback2 afe-proxy">
+		<ctl name="AFE_PCM_RX Audio Mixer MultiMedia7" value="1" />
+	</path>
+
+	<path name="compress-offload-playback2 speaker-and-bt-sco">
+		<path name="compress-offload-playback2 speaker" />
+		<path name="compress-offload-playback2 bt-sco" />
+	</path>
+
+	<path name="compress-offload-playback2 speaker-and-bt-sco-wb">
+		<path name="compress-offload-playback2 speaker" />
+		<path name="compress-offload-playback2 bt-sco-wb" />
+	</path>
+
+	<path name="audio-record-voip">
+		<ctl name="DEC1 Volume" value="90" />
+		<ctl name="DEC2 Volume" value="90" />
+		<ctl name="MultiMedia10 Mixer TERT_MI2S_TX" value="1" />
+	</path>
+
+	<path name="audio-record-voip bt-sco">
+		<ctl name="MultiMedia10 Mixer INTERNAL_BT_SCO_TX" value="1" />
+	</path>
+
+	<path name="audio-record-voip bt-sco-wb">
+		<ctl name="Internal BTSCO SampleRate" value="BTSCO_RATE_16KHZ" />
+		<path name="audio-record-voip bt-sco" />
+	</path>
+
+	<path name="vowlan-call afe-proxy">
+		<path name="vowlan-call usb-headphones" />
+	</path>
+
+	<path name="echo-reference-voip">
+		<ctl name="AUDIO_REF_EC_UL10 MUX" value="I2S_RX" />
+	</path>
+
+	<path name="echo-reference-voip handset">
+		<path name="echo-reference-voip" />
+	</path>
+
+	<path name="echo-reference-voip headphones">
+		<path name="echo-reference-voip" />
+	</path>
+
+	<path name="echo-reference-voip speaker">
+		<ctl name="AUDIO_REF_EC_UL10 MUX" value="I2S_RX" />
+	</path>
+
+	<path name="speaker-reverse">
+		<path name="speaker" />
+	</path>
+
+	<path name="speaker-safe">
+		<path name="speaker" />
+	</path>
+
+	<path name="speaker-safe-and-headphones">
+		<path name="speaker-and-headphones" />
+	</path>
+
+	<path name="speaker-safe-and-line">
+		<path name="speaker-and-line" />
+	</path>
+
+	<path name="speaker-and-bt-sco">
+		<path name="speaker" />
+		<path name="bt-sco-headset" />
+	</path>
+
+	<path name="speaker-and-bt-sco-wb">
+		<path name="speaker" />
+		<path name="bt-sco-headset-wb" />
+	</path>
+
+	<path name="speaker-safe-and-bt-sco">
+		<path name="speaker-and-bt-sco" />
+	</path>
+
+	<path name="speaker-safe-and-bt-sco-wb">
+		<path name="speaker-and-bt-sco-wb" />
+	</path>
+
+	<path name="voice-headset">
+		<path name="voice-headphones" />
+	</path>
+
+	<path name="voice-tty-full-headset">
+		<path name="voice-tty-full-headphones" />
+	</path>
+
+	<path name="voice-speaker-hfp">
+		<path name="voice-speaker" />
+	</path>
+
+	<path name="voice-speaker-mic-hfp">
+		<path name="voice-speaker-mic" />
 	</path>
 
 </mixer>
