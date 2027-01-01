@@ -84,7 +84,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/WCNSS_cfg.dat:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_cfg.dat
 
-PRODUCT_PACKAGES += sensors.potter
+PRODUCT_PACKAGES += \
+    sensors.potter \
+    stml0xx_init
 
 # Shims
 PRODUCT_PACKAGES += \

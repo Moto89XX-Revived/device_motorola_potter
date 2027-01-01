@@ -9,3 +9,4 @@
 /dev/stml0xx                                             u:object_r:sensors_device:s0
 /dev/stml0xx_as                                          u:object_r:sensors_device:s0
 /dev/stml0xx_ms                                          u:object_r:sensors_device:s0
+/vendor/bin/stml0xx_init                                 u:object_r:stml0xx_init_exec:s0

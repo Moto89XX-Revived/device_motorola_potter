@@ -1,0 +1,9 @@
+type stml0xx_init, domain;
+type stml0xx_init_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(stml0xx_init)
+allow stml0xx_init sensors_device:chr_file { open read write ioctl };
+allowxperm stml0xx_init sensors_device:chr_file ioctl { 0x4d00-0x4d03 0x4d35 };
+
+allow stml0xx_init sensorhub_data_file:dir rw_dir_perms;
+allow stml0xx_init sensorhub_data_file:file create_file_perms;

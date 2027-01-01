@@ -236,6 +236,9 @@ vendor/lib/com.fingerprints.extension@1.0_vendor.so|8d367c200fb1bc6e6e1cde06008c
 # Radio (RIL) - from Redmi Note 12 Pro 4G (codenamed `sweet_k6a`) OS1.0.10.0.THGMIXM
 vendor/bin/rmt_storage|b0906f2afc42851bada47d49479cafeed888484a
 
+# Sensors - from potter
+vendor/etc/firmware/sensorhubfw.bin:vendor/firmware/sensorhubfw.bin|8d2f3b6075c5e3207cd77d2bd098dac001d73d6f
+
 # Gatekeeper - from FP3-REL-6.A.040.4-gms-c8a26ca8-user
 vendor/lib64/hw/gatekeeper.msm8953.so
 

@@ -26,6 +26,16 @@
 # ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 on post-fs-data
+    mkdir /data/vendor/sensorhub 0770 system system
+    mkdir /data/vendor/sensorhub_logs 0770 system system
+    chown system system /dev/stml0xx
+    chown system system /dev/stml0xx_as
+    chown system system /dev/stml0xx_ms
+    chmod 0660 /dev/stml0xx
+    chmod 0660 /dev/stml0xx_as
+    chmod 0660 /dev/stml0xx_ms
+    exec_start vendor.stml0xx-init
+    start vendor.stml0xx-recover
     mkdir /data/.fps 0770 system oem_5015
     mkdir /data/vendor/fpc 0700 system system
     mkdir /data/vendor/.fps 0770 system vendor_fingerp
@@ -38,3 +48,15 @@ on boot
     chown system oem_5004 /sys/bus/spi/devices/spi8.0/irq
     chown system oem_5004 /sys/bus/spi/devices/spi8.0/irq_cnt
     chmod 0440 /sys/bus/spi/devices/spi8.0/irq_cnt
+
+service vendor.stml0xx-init /vendor/bin/stml0xx_init
+    user system
+    group system
+    disabled
+    oneshot
+
+service vendor.stml0xx-recover /vendor/bin/stml0xx_init recover
+    user system
+    group system
+    disabled
+    oneshot
