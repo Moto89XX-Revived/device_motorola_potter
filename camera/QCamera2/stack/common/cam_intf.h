@@ -802,7 +802,7 @@ typedef struct {
     INCLUDE(CAM_INTF_META_MOTOROLA_20,                 uint32_t,                      59);
     INCLUDE(CAM_INTF_META_MOTOROLA_273,                uint8_t,                        1);
     INCLUDE(CAM_INTF_META_MOTOROLA_274,                uint32_t,                       1);
-    INCLUDE(CAM_INTF_META_MOTOROLA_275,                uint8_t,                        1);
+    INCLUDE(CAM_INTF_PARM_PDAF_CONTROL_MODE,           uint8_t,                        1);
 
     /* Specific to HAl1 */
     INCLUDE(CAM_INTF_META_CROP_DATA,                    cam_crop_data_t,                1);

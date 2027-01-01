@@ -2255,7 +2255,8 @@ typedef enum {
     CAM_INTF_META_MOTOROLA_269 = 269,
     CAM_INTF_META_MOTOROLA_270 = 270,
     CAM_INTF_META_MOTOROLA_272 = 272,
-    CAM_INTF_META_MOTOROLA_275 = 275,
+    /* uint8_t, 1 enables PDAF in the AF module */
+    CAM_INTF_PARM_PDAF_CONTROL_MODE = 275,
     CAM_INTF_PARM_MAX = 276,
 } cam_intf_parm_type_t;
 

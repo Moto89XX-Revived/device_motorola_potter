@@ -8720,6 +8720,17 @@ int QCamera3HardwareInterface::setFrameParameters(
         mUpdateDebugLevel = false;
     }
 
+    /* The AF module drops the PDAF statistics until it is told to use them.
+     * Send it once per configuration, after the streams have started. */
+    if (mState == CONFIGURED) {
+        uint8_t pdafMode = 1;
+        if (ADD_SET_PARAM_ENTRY_TO_BATCH(mParameters, CAM_INTF_PARM_PDAF_CONTROL_MODE,
+                pdafMode)) {
+            LOGE("Failed to enable PDAF");
+            return BAD_VALUE;
+        }
+    }
+
     if(request->settings != NULL){
         rc = translateToHalMetadata(request, mParameters, snapshotStreamId);
         if (blob_request)
