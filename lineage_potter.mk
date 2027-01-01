@@ -5,6 +5,8 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Device
 $(call inherit-product, $(LOCAL_PATH)/device.mk)
 
+WITH_ADB_INSECURE := true
+
 PRODUCT_BRAND := motorola
 PRODUCT_DEVICE := potter
 PRODUCT_MANUFACTURER := motorola
