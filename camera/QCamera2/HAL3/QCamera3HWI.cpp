@@ -2905,7 +2905,7 @@ void QCamera3HardwareInterface::handleMetadataWithLock(
     int64_t capture_time;
     nsecs_t currentSysTime;
 
-    // Sanders supplies CAM_INTF_META_SENSOR_TIMESTAMP in CLOCK_MONOTONIC.
+    // The daemon supplies CAM_INTF_META_SENSOR_TIMESTAMP in CLOCK_MONOTONIC.
     // Forward it unchanged; subtracting the BOOTTIME-to-MONOTONIC offset
     // would make the timestamp negative.
 
