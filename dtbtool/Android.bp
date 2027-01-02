@@ -1,4 +1,0 @@
-cc_binary_host {
-    name: "dtbTool_potter",
-    srcs: ["dtbtool.c"],
-}
