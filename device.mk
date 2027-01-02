@@ -80,6 +80,12 @@ PRODUCT_PACKAGES += \
     TelephonyResPotter \
     WifiOverlay
 
+# Permissions
+# go_handheld_core_hardware.xml leaves app widgets out, and Launcher3 crashes
+# without them
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml
+
 # Wi-Fi
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/WCNSS_cfg.dat:$(TARGET_COPY_OUT_VENDOR)/firmware/wlan/prima/WCNSS_cfg.dat
